@@ -49,6 +49,52 @@ public class ModItems {
             "potion_discord_greater",
             () -> new ItemPotionDiscord(1000,true));*/
 
+    //Breeze Boots - Cause a Wind Charge shockwave when the player lands
+    //Breeze in a Jar - Allows the user to double jump
+    //Tarnished Horseshoe - Reduces incoming fall damage by some amount
+    //Golden Horseshoe - Prevents fall damage
+
+    //Tempest Treads - All of the above effects
+
+    //Portkeys
+    //Can be used with a Portstone to create three extra warp points (maybe four, if I add one for the deep dark?
+
+    //Extendo-Grip - Increased interaction and placement range
+
+    //Witches Purse - Increases the duration of positive potion effects when applied by 1.5x
+
+    //Dreamcatcher - Sets the player's insomnia to 0. (Maybe gives a small boost to stats after sleeping?
+
+    //Blaze Rods - reduces burn time by 200%
+
+    //Extra Slot - Adds an extra curio slot
+
+    //Shiny Ring - Pacifies nearby piglins.
+
+    //Witches Hat - Amplifies all drunk potions by 1 level
+
+    //Lunchbox - Food items heal a little more
+
+    //Spider Legs - Allow the user to climb walls, like a spider
+
+    //Body Armor - Reduced damage from Arrows and Explosions
+
+    //Warp Drive (WILL NEED A RENAME) - Reduces damage taken from Ender Pearls. Allows the player to fire ender pearls at will, at the cost of XP.
+
+    //Antivenom - Makes the player immune to the last negative potion they just drank.
+
+    //Miracle Medicine - 10% chance to cancel an oncoming debug
+
+    //Thumb Ring - Reduces the drawspeed of bows/crossbows
+
+    //Blacksmith's Apron - Reduced costs when using an anvil.
+
+    //Unstable Boots - Explode when taking fall damage
+
+    //Warp Crystal - Crouch + Right Click to save a location. Hold right click to teleport there. Ignores Warp Sickness, but inflicts major warp sickness
+
+    //??? - Halves the duration of Warp Sickness.
+
     public static final DeferredItem<Item> WITHERED_TOTEM = ITEMS.register(
             "withered_totem",
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
