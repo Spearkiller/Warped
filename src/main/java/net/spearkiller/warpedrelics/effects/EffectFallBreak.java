@@ -5,6 +5,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.ClipContext;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public class EffectFallBreak extends MobEffect {
 
@@ -22,7 +24,7 @@ public class EffectFallBreak extends MobEffect {
 
         //Warped.LOGGER.debug("Ticking effect");
 
-        if (entity.onGround()) {
+        if (entity.onGround() || entity.isInFluidType()) {
             //Warped.LOGGER.debug("Removing effect");
             entity.removeEffect(ModEffects.FALL_BREAK);
         }
