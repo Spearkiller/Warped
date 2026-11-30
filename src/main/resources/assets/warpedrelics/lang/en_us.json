@@ -40,6 +40,8 @@
 
   "tooltip.warpedrelics.item_totem_of_ascension.info": "Grants the player flight when within range of a beacon",
   "tooltip.warpedrelics.item_totem_of_ascension.info2": "Higher level beacons have a greater range",
+  "ooltip.warpedrelics.item_tarnished_horseshoe.info": "Reduces incoming fall damage",
+  "tooltip.warpedrelics.item_golden_horseshoe.info": "Makes the user immune to fall damage",
 
   "tooltip.warpedrelics.generic_toolip.hold_shift": "Hold SHIFT for more information",
   "tooltip.warpedrelics.generic_toolip.inflicts_warp_sickness": "Inflicts Warp Sickness when used.",

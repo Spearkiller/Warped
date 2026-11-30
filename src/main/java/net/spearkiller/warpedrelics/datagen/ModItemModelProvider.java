@@ -21,6 +21,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         basicItem(ModItems.WITHERED_TOTEM.get());
         basicItem(ModItems.TOTEM_OF_ASCENSION.get());
+        basicItem(ModItems.TARNISHED_HORSESHOE.get());
+        basicItem(ModItems.GOLDEN_HORSESHOE.get());
 
         basicItem(ModItems.POTION_RECALL_GREATER.get());
         basicItem(ModItems.POTION_RECALL_LESSER.get());

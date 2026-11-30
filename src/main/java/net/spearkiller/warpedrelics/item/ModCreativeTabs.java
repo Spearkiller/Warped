@@ -29,6 +29,8 @@ public class ModCreativeTabs {
                         pOutput.accept(ModItems.ABYSSAL_MIRROR.get());
                         pOutput.accept(ModItems.WITHERED_TOTEM.get());
                         pOutput.accept(ModItems.TOTEM_OF_ASCENSION.get());
+                        pOutput.accept(ModItems.TARNISHED_HORSESHOE.get());
+                        pOutput.accept(ModItems.GOLDEN_HORSESHOE.get());
                         pOutput.accept(ModItems.POTION_RECALL_LESSER.get());
                         pOutput.accept(ModItems.POTION_RECALL_GREATER.get());
                         pOutput.accept(ModItems.POTION_REUNION_LESSER.get());

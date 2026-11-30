@@ -7,6 +7,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.spearkiller.warpedrelics.effects.ModEffects;
 import net.spearkiller.warpedrelics.events.ModBrewingRecipes;
+import net.spearkiller.warpedrelics.item.ItemTotemOfAscension;
 import net.spearkiller.warpedrelics.item.ModCreativeTabs;
 import net.spearkiller.warpedrelics.item.ModItems;
 import net.spearkiller.warpedrelics.loot.ModLootModifier;
@@ -26,6 +28,8 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModContainer;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 
 import java.util.*;
 
@@ -120,13 +124,26 @@ public class WarpedRelics {
             if (event.getEntity().level().isClientSide()) return;
             if (!event.getSource().is(DamageTypeTags.IS_FALL)) return;
 
-            if (entity.hasEffect(ModEffects.FALL_BREAK)){
-
-                entity.removeEffect(ModEffects.FALL_BREAK);
+            if (entity.hasEffect(ModEffects.FALL_BREAK) || hasCurio(entity, ModItems.GOLDEN_HORSESHOE.get())){
                 event.setAmount(0);
                 event.setCanceled(true);
 
             }
+
+            if (hasCurio(entity, ModItems.TARNISHED_HORSESHOE.get())){
+                float newAmount = event.getAmount() - 4f;
+                if (newAmount < 0){
+                    event.setAmount(0);
+                    event.setCanceled(true);
+                }
+                else {
+                    event.setAmount(newAmount);
+                }
+            }
+
+            //Always try and remove fallbreak when taking fall damage.
+            if (entity.hasEffect(ModEffects.FALL_BREAK)) entity.removeEffect(ModEffects.FALL_BREAK);
+
         }
 
         @SubscribeEvent
@@ -144,6 +161,16 @@ public class WarpedRelics {
                 WarpedRelics.addFallBreak(entity, event.getEffectInstance());
             }
         }
+    }
+
+    protected static boolean hasCurio(LivingEntity entity, Item curio){
+        if (!(entity instanceof ServerPlayer player)) return false; //as far as I know, only players can wear curios
+        Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
+
+        if (curios.isEmpty()) return false;
+
+        //Idk if this works yet but we will see
+        return curios.get().findFirstCurio(stack -> stack.getItem().equals(curio)).isPresent();
     }
 
     private static void addFallBreak(LivingEntity entity, MobEffectInstance instance){

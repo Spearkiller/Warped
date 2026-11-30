@@ -102,6 +102,14 @@ public class ModItems {
             "totem_of_ascension",
             () -> new ItemTotemOfAscension(new Item.Properties().rarity(Rarity.EPIC)));
 
+    public static final DeferredItem<ItemTarnishedHorseshoe> TARNISHED_HORSESHOE = ITEMS.register(
+            "tarnished_horseshoe",
+            () -> new ItemTarnishedHorseshoe(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final DeferredItem<ItemGoldenHorseshoe> GOLDEN_HORSESHOE = ITEMS.register(
+            "golden_horseshoe",
+            () -> new ItemGoldenHorseshoe(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }
