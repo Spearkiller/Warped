@@ -8,6 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.spearkiller.warpedrelics.WarpedRelics;
+import net.spearkiller.warpedrelics.block.ModBlocks;
 
 import java.util.List;
 
@@ -113,6 +114,18 @@ public class ModItems {
     public static final DeferredItem<ItemGoldenHorseshoe> GOLDEN_HORSESHOE = ITEMS.register(
             "golden_horseshoe",
             () -> new ItemGoldenHorseshoe(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    public static final DeferredItem<Item> TARNISHED_KEY = ITEMS.register("tarnished_key",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final DeferredItem<ItemPortkey> PORTKEY_OVERWORLD = ITEMS.register("portkey_overworld",
+            () -> new ItemPortkey("warpedrelics_portkey_overworld", ModBlocks.PORTSTONE_OVERWORLD.get(), 0x69CF37));
+    public static final DeferredItem<ItemPortkey> PORTKEY_DEEP_DARK = ITEMS.register("portkey_deep_dark",
+            () -> new ItemPortkey("warpedrelics_portkey_deep_dark", ModBlocks.PORTSTONE_DEEP_DARK.get(), 0x00BCB9));
+    public static final DeferredItem<ItemPortkey> PORTKEY_NETHER = ITEMS.register("portkey_nether",
+            () -> new ItemPortkey("warpedrelics_portkey_nether", ModBlocks.PORTSTONE_NETHER.get(), 0xD81C33));
+    public static final DeferredItem<ItemPortkey> PORTKEY_END = ITEMS.register("portkey_end",
+            () -> new ItemPortkey("warpedrelics_portkey_end", ModBlocks.PORTSTONE_END.get(), 0xD565F7));
 
     public static final DeferredItem<Item> ARCANE_UPGRADE_SMITHING_TEMPLATE = ITEMS.register(
             "arcane_upgrade_smithing_template",

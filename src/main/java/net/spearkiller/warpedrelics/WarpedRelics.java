@@ -15,6 +15,7 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
+import net.spearkiller.warpedrelics.block.ModBlocks;
 import net.spearkiller.warpedrelics.effects.ModEffects;
 import net.spearkiller.warpedrelics.events.ModBrewingRecipes;
 import net.spearkiller.warpedrelics.item.ItemTotemOfAscension;
@@ -68,11 +69,25 @@ public class WarpedRelics {
     public static final  GameRules.Key<GameRules.BooleanValue> REUNION_POTION_IGNORE_TEAMS =
             GameRules.register("warpedReunionPotionIgnoreTeams", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
 
+    public static final  GameRules.Key<GameRules.IntegerValue> PORTKEY_BLOCKS_PER_LEVEL_COST =
+            GameRules.register("warpedPortkeyBlocksPerLevel", GameRules.Category.PLAYER, GameRules.IntegerValue.create(500));
+    public static final  GameRules.Key<GameRules.IntegerValue> PORTKEY_MAX_LEVEL_COST =
+            GameRules.register("warpedPortkeyMaxLevelCost", GameRules.Category.PLAYER, GameRules.IntegerValue.create(5));
+    public static final  GameRules.Key<GameRules.IntegerValue> PORTKEY_WARP_SICKNESS_DURATION =
+            GameRules.register("warpedPortkeyWarpSicknessDuration", GameRules.Category.PLAYER, GameRules.IntegerValue.create(900));
+    public static final  GameRules.Key<GameRules.BooleanValue> PORTKEY_ALLOW_CROSS_DIMENSION =
+            GameRules.register("warpedPortkeyAllowCrossDimension", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
+    public static final  GameRules.Key<GameRules.BooleanValue> PORTKEY_ALLOW_OUTSIDE_HOME_DIMENSION =
+            GameRules.register("warpedPortkeyAllowOutsideHomeDimension", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+
+
     public WarpedRelics(IEventBus modEventBus, ModContainer modContainer) {
 
         ModCreativeTabs.register(modEventBus);
 
         ModItems.register(modEventBus);
+
+        ModBlocks.register(modEventBus);
 
         ModEffects.register(modEventBus);
 

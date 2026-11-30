@@ -14,7 +14,20 @@
   "item.warpedrelics.withered_totem": "Withered Totem",
   "item.warpedrelics.tarnished_horseshoe": "Tarnished Horseshoe",
   "item.warpedrelics.golden_horseshoe": "Golden Horseshoe",
+
+  "item.warpedrelics.tarnished_key": "Tarnished Key",
+  "item.warpedrelics.portkey_overworld": "Portkey (Overworld)",
+  "item.warpedrelics.portkey_deep_dark": "Portkey (Deep Dark)",
+  "item.warpedrelics.portkey_nether": "Portkey (Nether)",
+  "item.warpedrelics.portkey_end": "Portkey (End)",
+
   "item.warpedrelics.arcane_upgrade_smithing_template": "Smithing Template",
+
+  "block.warpedrelics.portstone_unattuned": "Unattuned Portstone",
+  "block.warpedrelics.portstone_overworld": "Portstone (Overworld)",
+  "block.warpedrelics.portstone_deep_dark": "Portstone (Deep Dark)",
+  "block.warpedrelics.portstone_nether": "Portstone (Nether)",
+  "block.warpedrelics.portstone_end": "Portstone (End)",
 
   "effect.warpedrelics.fall_break": "Fall Break",
   "effect.warpedrelics.warp_sickness": "Warp Sickness",
@@ -73,6 +86,9 @@
   "info.warpedrelics.mirrors.insufficient_levels" : "You gazed into the mirror, but the reflection seemed distant...",
   "info.warpedrelics.mirrors.use_cancelled_by_damage": "You gazed into the mirror, but your focus was interrupted!",
   "info.warpedrelics.mirrors.use_cancelled_by_warp_sickness": "You tried gazing into the mirror, but you felt light-headed...",
+
+  "info.warpedrelics.portkeys.use_cancelled_by_warp_sickness": "You tried using the Portkey, but you couldn't hold your hands steady...",
+  "info.warpedrelics.portkeys.missing_or_invalid_portstone": "You tried using the Portkey, but the gateway was blocked or missing...",
 
   "advancement.warpedrelics.tarnished_mirror": "Mirror, Mirror",
   "advancement.warpedrelics.tarnished_mirror.desc": "Find a Tarnished Mirror in a Trail or Cold Ocean Ruin",

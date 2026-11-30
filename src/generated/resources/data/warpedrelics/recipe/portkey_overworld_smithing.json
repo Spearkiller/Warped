@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:emerald_ore"
+  },
+  "base": {
+    "item": "warpedrelics:tarnished_key"
+  },
+  "result": {
+    "count": 1,
+    "id": "warpedrelics:portkey_overworld"
+  },
+  "template": {
+    "item": "warpedrelics:arcane_upgrade_smithing_template"
+  }
+}

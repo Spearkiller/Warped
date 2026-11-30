@@ -69,5 +69,42 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         ModItems.GOLDEN_HORSESHOE.get())
                 .unlocks("has_tarnished_horseshoe", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_HORSESHOE.get()))
                 .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "golden_horseshoe_smithing"));
+
+        //Recipe for Portkeys
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.TARNISHED_KEY.get()),
+                        Ingredient.of(Items.EMERALD_ORE),
+                        RecipeCategory.TOOLS,
+                        ModItems.PORTKEY_OVERWORLD.get())
+                .unlocks("has_tarnished_key", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_KEY.get()))
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "portkey_overworld_smithing"));
+
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.TARNISHED_KEY.get()),
+                        Ingredient.of(Items.SCULK_CATALYST),
+                        RecipeCategory.TOOLS,
+                        ModItems.PORTKEY_DEEP_DARK.get())
+                .unlocks("has_tarnished_key", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_KEY.get()))
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "portkey_deep_dark_smithing"));
+
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.TARNISHED_KEY.get()),
+                        Ingredient.of(Items.GILDED_BLACKSTONE),
+                        RecipeCategory.TOOLS,
+                        ModItems.PORTKEY_NETHER.get())
+                .unlocks("has_tarnished_key", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_KEY.get()))
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "portkey_nether_smithing"));
+
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.TARNISHED_KEY.get()),
+                        Ingredient.of(Items.DRAGON_HEAD),
+                        RecipeCategory.TOOLS,
+                        ModItems.PORTKEY_END.get())
+                .unlocks("has_tarnished_key", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_KEY.get()))
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "portkey_end_smithing"));
     }
 }

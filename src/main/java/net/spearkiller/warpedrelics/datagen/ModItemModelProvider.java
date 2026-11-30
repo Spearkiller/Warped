@@ -24,6 +24,12 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TARNISHED_HORSESHOE.get());
         basicItem(ModItems.GOLDEN_HORSESHOE.get());
 
+        basicItem(ModItems.TARNISHED_KEY.get());
+        basicItem(ModItems.PORTKEY_OVERWORLD.get());
+        basicItem(ModItems.PORTKEY_DEEP_DARK.get());
+        basicItem(ModItems.PORTKEY_NETHER.get());
+        basicItem(ModItems.PORTKEY_END.get());
+
         basicItem(ModItems.POTION_RECALL_GREATER.get());
         basicItem(ModItems.POTION_RECALL_LESSER.get());
         basicItem(ModItems.POTION_REUNION_GREATER.get());

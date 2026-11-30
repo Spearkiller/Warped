@@ -9,6 +9,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.spearkiller.warpedrelics.WarpedRelics;
+import net.spearkiller.warpedrelics.block.ModBlocks;
 import net.spearkiller.warpedrelics.events.ModBrewingRecipes;
 
 import java.util.function.Supplier;
@@ -23,6 +24,12 @@ public class ModCreativeTabs {
                     .title(Component.translatable("creativetab.warpedrelics_items"))
                     .displayItems((pParameters, pOutput) -> {
 
+                        pOutput.accept(ModBlocks.PORTSTONE_UNATTUNED.get());
+                        pOutput.accept(ModBlocks.PORTSTONE_OVERWORLD.get());
+                        pOutput.accept(ModBlocks.PORTSTONE_DEEP_DARK.get());
+                        pOutput.accept(ModBlocks.PORTSTONE_NETHER.get());
+                        pOutput.accept(ModBlocks.PORTSTONE_END.get());
+
                         pOutput.accept(ModItems.TARNISHED_MIRROR.get());
                         pOutput.accept(ModItems.MAGIC_MIRROR.get());
                         pOutput.accept(ModItems.CELESTIAL_MIRROR.get());
@@ -31,7 +38,15 @@ public class ModCreativeTabs {
                         pOutput.accept(ModItems.TOTEM_OF_ASCENSION.get());
                         pOutput.accept(ModItems.TARNISHED_HORSESHOE.get());
                         pOutput.accept(ModItems.GOLDEN_HORSESHOE.get());
+
+                        pOutput.accept(ModItems.TARNISHED_KEY.get());
+                        pOutput.accept(ModItems.PORTKEY_OVERWORLD.get());
+                        pOutput.accept(ModItems.PORTKEY_DEEP_DARK.get());
+                        pOutput.accept(ModItems.PORTKEY_NETHER.get());
+                        pOutput.accept(ModItems.PORTKEY_END.get());
+
                         pOutput.accept(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get());
+
                         pOutput.accept(ModItems.POTION_RECALL_LESSER.get());
                         pOutput.accept(ModItems.POTION_RECALL_GREATER.get());
                         pOutput.accept(ModItems.POTION_REUNION_LESSER.get());
