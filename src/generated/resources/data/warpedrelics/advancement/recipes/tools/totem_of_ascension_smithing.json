@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "warped:totem_of_ascension_smithing"
+        "recipe": "warpedrelics:totem_of_ascension_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "warped:totem_of_ascension_smithing"
+      "warpedrelics:totem_of_ascension_smithing"
     ]
   }
 }

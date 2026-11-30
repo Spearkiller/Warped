@@ -1,11 +1,15 @@
 package net.spearkiller.warpedrelics.item;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Rarity;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.spearkiller.warpedrelics.WarpedRelics;
+
+import java.util.List;
 
 public class ModItems {
 
@@ -109,6 +113,19 @@ public class ModItems {
     public static final DeferredItem<ItemGoldenHorseshoe> GOLDEN_HORSESHOE = ITEMS.register(
             "golden_horseshoe",
             () -> new ItemGoldenHorseshoe(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    public static final DeferredItem<Item> ARCANE_UPGRADE_SMITHING_TEMPLATE = ITEMS.register(
+            "arcane_upgrade_smithing_template",
+            () -> new SmithingTemplateItem(
+                    Component.translatable("tooltip.warpedrelics.arcane_upgrade_applies_to").withStyle(ChatFormatting.BLUE),
+                    Component.translatable("tooltip.warpedrelics.arcane_upgrade_ingredients").withStyle(ChatFormatting.BLUE),
+                    Component.translatable("tooltip.warpedrelics.arcane_upgrade_description").withStyle(ChatFormatting.GRAY),
+                    Component.translatable("tooltip.warpedrelics.arcane_upgrade_base_slot_description"),
+                    Component.translatable("tooltip.warpedrelics.arcane_upgrade_additions_slot_description"),
+                    List.of(),
+                    List.of()
+
+            ));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

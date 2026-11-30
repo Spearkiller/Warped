@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_magic_mirror": {
+    "has_tarnished_horseshoe": {
       "conditions": {
         "items": [
           {
-            "items": "warpedrelics:magic_mirror"
+            "items": "warpedrelics:tarnished_horseshoe"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "warped:celestial_mirror_smithing"
+        "recipe": "warpedrelics:golden_horseshoe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_magic_mirror"
+      "has_tarnished_horseshoe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "warped:celestial_mirror_smithing"
+      "warpedrelics:golden_horseshoe_smithing"
     ]
   }
 }

@@ -12,6 +12,9 @@
 
   "item.warpedrelics.totem_of_ascension": "Totem of Ascension",
   "item.warpedrelics.withered_totem": "Withered Totem",
+  "item.warpedrelics.tarnished_horseshoe": "Tarnished Horseshoe",
+  "item.warpedrelics.golden_horseshoe": "Golden Horseshoe",
+  "item.warpedrelics.arcane_upgrade_smithing_template": "Smithing Template",
 
   "effect.warpedrelics.fall_break": "Fall Break",
   "effect.warpedrelics.warp_sickness": "Warp Sickness",
@@ -40,8 +43,16 @@
 
   "tooltip.warpedrelics.item_totem_of_ascension.info": "Grants the player flight when within range of a beacon",
   "tooltip.warpedrelics.item_totem_of_ascension.info2": "Higher level beacons have a greater range",
-  "ooltip.warpedrelics.item_tarnished_horseshoe.info": "Reduces incoming fall damage",
+
+  "tooltip.warpedrelics.item_tarnished_horseshoe.info": "Reduces incoming fall damage",
   "tooltip.warpedrelics.item_golden_horseshoe.info": "Makes the user immune to fall damage",
+  "tooltip.warpedrelics.item_arcane_upgrade_smithing_template.info": "Arcane Upgrade",
+
+  "tooltip.warpedrelics.arcane_upgrade_applies_to": "Artifacts",
+  "tooltip.warpedrelics.arcane_upgrade_ingredients": "Ingots & Crystals",
+  "tooltip.warpedrelics.arcane_upgrade_description": "Arcane Crystal",
+  "tooltip.warpedrelics.arcane_upgrade_base_slot_description": "Add artifact",
+  "tooltip.warpedrelics.arcane_upgrade_additions_slot_description": "Add ingot or crystal",
 
   "tooltip.warpedrelics.generic_toolip.hold_shift": "Hold SHIFT for more information",
   "tooltip.warpedrelics.generic_toolip.inflicts_warp_sickness": "Inflicts Warp Sickness when used.",

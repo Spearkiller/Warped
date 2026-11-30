@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_celestial_mirror": {
+    "has_magic_mirror": {
       "conditions": {
         "items": [
           {
-            "items": "warpedrelics:celestial_mirror"
+            "items": "warpedrelics:magic_mirror"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "warped:abyssal_mirror_smithing"
+        "recipe": "warpedrelics:celestial_mirror_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_celestial_mirror"
+      "has_magic_mirror"
     ]
   ],
   "rewards": {
     "recipes": [
-      "warped:abyssal_mirror_smithing"
+      "warpedrelics:celestial_mirror_smithing"
     ]
   }
 }

@@ -11,6 +11,6 @@
     "id": "warpedrelics:totem_of_ascension"
   },
   "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
+    "item": "warpedrelics:arcane_upgrade_smithing_template"
   }
 }

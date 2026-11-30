@@ -28,36 +28,46 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                         RecipeCategory.TOOLS,
                         ModItems.MAGIC_MIRROR.get())
                 .unlocks("has_tarnished_mirror", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_MIRROR.get()))
-                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warped", "magic_mirror_smithing"));
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "magic_mirror_smithing"));
 
         //Recipe for Celestial Mirror
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
                         Ingredient.of(ModItems.MAGIC_MIRROR.get()),
                         Ingredient.of(Items.NETHERITE_INGOT),
                         RecipeCategory.TOOLS,
                         ModItems.CELESTIAL_MIRROR.get())
                 .unlocks("has_magic_mirror", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.MAGIC_MIRROR.get()))
-                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warped", "celestial_mirror_smithing"));
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "celestial_mirror_smithing"));
 
         //Recipe for Abyssal Mirror
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
                         Ingredient.of(ModItems.CELESTIAL_MIRROR.get()),
                         Ingredient.of(Items.ECHO_SHARD),
                         RecipeCategory.TOOLS,
                         ModItems.ABYSSAL_MIRROR.get())
                 .unlocks("has_celestial_mirror", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.CELESTIAL_MIRROR.get()))
-                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warped", "abyssal_mirror_smithing"));
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "abyssal_mirror_smithing"));
 
         //Recipe for Totem of Ascension
         SmithingTransformRecipeBuilder.smithing(
-                Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
                 Ingredient.of(ModItems.WITHERED_TOTEM.get()),
                 Ingredient.of(Items.NETHERITE_INGOT),
                 RecipeCategory.TOOLS,
                 ModItems.TOTEM_OF_ASCENSION.get())
                 .unlocks("has_withered_totem", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.WITHERED_TOTEM.get()))
-                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warped", "totem_of_ascension_smithing"));
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "totem_of_ascension_smithing"));
+
+        //Recipe for Golden Horseshoe
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.TARNISHED_HORSESHOE.get()),
+                        Ingredient.of(Items.GOLD_INGOT),
+                        RecipeCategory.TOOLS,
+                        ModItems.GOLDEN_HORSESHOE.get())
+                .unlocks("has_tarnished_horseshoe", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_HORSESHOE.get()))
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "golden_horseshoe_smithing"));
     }
 }

@@ -28,5 +28,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.POTION_RECALL_LESSER.get());
         basicItem(ModItems.POTION_REUNION_GREATER.get());
         basicItem(ModItems.POTION_REUNION_LESSER.get());
+
+        basicItem(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get());
     }
 }
