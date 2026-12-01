@@ -11,6 +11,6 @@
     "id": "warpedrelics:magic_mirror"
   },
   "template": {
-    "item": "minecraft:diamond"
+    "item": "warpedrelics:arcane_upgrade_smithing_template"
   }
 }

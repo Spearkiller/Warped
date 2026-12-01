@@ -67,7 +67,7 @@ public class ItemPotionReunion extends Item{
             //Get all players in the world/dimension
             List<ServerPlayer> players = findPlayers(sPlayer, (ItemPotionReunion)stack.getItem());
             if (players.isEmpty()){
-                player.displayClientMessage(Component.translatable("info.warped.potion_reunion.forever_alone")
+                player.displayClientMessage(Component.translatable("info.warpedrelics.potion_reunion.forever_alone")
                         .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
                 return InteractionResultHolder.success(stack);
             }
@@ -95,7 +95,7 @@ public class ItemPotionReunion extends Item{
             ServerPlayer nextPlayer = players.get(nextIndex);
             player.getPersistentData().putUUID(TAG_SELECTED_PLAYER, nextPlayer.getUUID());
 
-            player.displayClientMessage(Component.translatable("info.warped.potion_reunion.next_player", nextPlayer.getName(), nextIndex+1, players.size())
+            player.displayClientMessage(Component.translatable("info.warpedrelics.potion_reunion.next_player", nextPlayer.getName(), nextIndex+1, players.size())
                     .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
             return InteractionResultHolder.success(stack);
         }
@@ -115,7 +115,7 @@ public class ItemPotionReunion extends Item{
         UUID targetUUID;
 
         if (!player.getPersistentData().contains(TAG_SELECTED_PLAYER) || player.getPersistentData().getUUID(TAG_SELECTED_PLAYER) == null) {
-            player.displayClientMessage(Component.translatable("info.warped.potion_reunion.no_player")
+            player.displayClientMessage(Component.translatable("info.warpedrelics.potion_reunion.no_player")
                     .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
         }
         else {
@@ -123,7 +123,7 @@ public class ItemPotionReunion extends Item{
             targetUUID = player.getPersistentData().getUUID(TAG_SELECTED_PLAYER);
             ServerPlayer targetPlayer = Objects.requireNonNull(player.getServer()).getPlayerList().getPlayer(targetUUID);
             if (targetPlayer == null) {
-                player.displayClientMessage(Component.translatable("info.warped.potion_reunion.missing_player")
+                player.displayClientMessage(Component.translatable("info.warpedrelics.potion_reunion.missing_player")
                         .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
             }
             else {
@@ -145,7 +145,7 @@ public class ItemPotionReunion extends Item{
                 }
                 //Player has changed dimensions or teams
                 else {
-                    player.displayClientMessage(Component.translatable("info.warped.potion_reunion.missing_player")
+                    player.displayClientMessage(Component.translatable("info.warpedrelics.potion_reunion.missing_player")
                             .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
                 }
             }

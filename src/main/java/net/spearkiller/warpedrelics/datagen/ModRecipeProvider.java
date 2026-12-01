@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -50,7 +51,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LOOT_BAG_COMMON)
-                .pattern("~O~")
+                .pattern("~X~")
                 .pattern("OXO")
                 .pattern("OOO")
                 .define('~', Items.STRING)
@@ -60,7 +61,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LOOT_BAG_RARE)
-                .pattern("~O~")
+                .pattern("~X~")
                 .pattern("OXO")
                 .pattern("OOO")
                 .define('~', Items.STRING)
@@ -70,13 +71,23 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .save(recipeOutput);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LOOT_BAG_EPIC)
-                .pattern("~O~")
+                .pattern("~X~")
                 .pattern("OXO")
                 .pattern("OOO")
                 .define('~', Items.STRING)
                 .define('O', Items.LEATHER)
                 .define('X', ModItems.DUST_ARCANE)
                 .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE, 2)
+                .pattern("O#O")
+                .pattern("OXO")
+                .pattern("OOO")
+                .define('#', ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE)
+                .define('O', Items.IRON_INGOT)
+                .define('X', ModItems.DUST_ARCANE_SMALL)
+                .unlockedBy("has_arcane_upgrade", has(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE))
                 .save(recipeOutput);
 
         SimpleCookingRecipeBuilder.smelting(
@@ -108,7 +119,7 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
         //Recipe for Magic Mirror
         SmithingTransformRecipeBuilder.smithing(
-                        Ingredient.of(Items.DIAMOND),
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
                         Ingredient.of(ModItems.TARNISHED_MIRROR.get()),
                         Ingredient.of(Items.GHAST_TEAR),
                         RecipeCategory.TOOLS,

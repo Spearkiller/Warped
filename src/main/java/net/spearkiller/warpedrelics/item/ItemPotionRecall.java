@@ -61,7 +61,7 @@ public class ItemPotionRecall extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (player.hasEffect(ModEffects.WARP_SICKESS)){
-            player.displayClientMessage(Component.translatable("info.warped.potions.use_cancelled_by_warp_sickness")
+            player.displayClientMessage(Component.translatable("info.warpedrelics.potions.use_cancelled_by_warp_sickness")
                     .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC), true);
             player.getCooldowns().addCooldown(this, 20);
             return InteractionResultHolder.consume(player.getItemInHand(hand));
@@ -169,7 +169,7 @@ public class ItemPotionRecall extends Item {
         //Check that the player has set their spawnpoint at least once.
         if (spawnPos == null) {
             // Never set a spawn
-            player.displayClientMessage(Component.translatable("info.warped.potion_recall.missing_or_invalid_spawn_point")
+            player.displayClientMessage(Component.translatable("info.warpedrelics.potion_recall.missing_or_invalid_spawn_point")
                     .withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
             player.getCooldowns().addCooldown(this, 20);
             return null;
@@ -177,7 +177,7 @@ public class ItemPotionRecall extends Item {
 
         // If spawn is in a different dimension
         if (!spawnDimension.equals(sLevel.dimension()) && !ENHANCED_POTION){
-            player.displayClientMessage(Component.translatable("info.warped.potion_recall.wrong_dimension").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
+            player.displayClientMessage(Component.translatable("info.warpedrelics.potion_recall.wrong_dimension").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
             player.getCooldowns().addCooldown(this, 20);
             return null;
         }
@@ -187,7 +187,7 @@ public class ItemPotionRecall extends Item {
         DimensionTransition ds = player.findRespawnPositionAndUseSpawnBlock(false, DimensionTransition.DO_NOTHING);
 
         if (ds.missingRespawnBlock()) {
-            player.displayClientMessage(Component.translatable("info.warped.potion_recall.missing_or_invalid_spawn_point").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
+            player.displayClientMessage(Component.translatable("info.warpedrelics.potion_recall.missing_or_invalid_spawn_point").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
             player.getCooldowns().addCooldown(this, 20);
             return null;
         }

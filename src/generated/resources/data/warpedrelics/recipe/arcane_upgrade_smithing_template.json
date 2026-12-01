@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "warpedrelics:arcane_upgrade_smithing_template"
+    },
+    "O": {
+      "item": "minecraft:iron_ingot"
+    },
+    "X": {
+      "item": "warpedrelics:dust_arcane_small"
+    }
+  },
+  "pattern": [
+    "O#O",
+    "OXO",
+    "OOO"
+  ],
+  "result": {
+    "count": 2,
+    "id": "warpedrelics:arcane_upgrade_smithing_template"
+  }
+}

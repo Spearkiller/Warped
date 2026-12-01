@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:elytra",
+    "warpedrelics:magic_mirror",
+    "warpedrelics:golden_horseshoe",
+    "warpedrelics:totem_of_ascension",
+    "warpedrelics:portkey_overworld",
+    "warpedrelics:portkey_nether",
+    "warpedrelics:portkey_deep_dark",
+    "warpedrelics:portkey_end"
+  ]
+}

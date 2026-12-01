@@ -45,5 +45,26 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Items.TOTEM_OF_UNDYING)
                 .add(Items.HEART_OF_THE_SEA)
                 .add(Items.NETHER_STAR);
+
+        tag(WarpedRelicsTags.Items.RELIC_SCRAP_LOW)
+                .add(Items.TOTEM_OF_UNDYING)
+                .add(ModItems.WITHERED_TOTEM.get())
+                .add(ModItems.TARNISHED_HORSESHOE.get())
+                .add(ModItems.TARNISHED_KEY.get())
+                .add(ModItems.TARNISHED_MIRROR.get());
+
+        tag(WarpedRelicsTags.Items.RELIC_SCRAP_MED)
+                .add(Items.ELYTRA)
+                .add(ModItems.MAGIC_MIRROR.get())
+                .add(ModItems.GOLDEN_HORSESHOE.get())
+                .add(ModItems.TOTEM_OF_ASCENSION.get())
+                .add(ModItems.PORTKEY_OVERWORLD.get())
+                .add(ModItems.PORTKEY_NETHER.get())
+                .add(ModItems.PORTKEY_DEEP_DARK.get())
+                .add(ModItems.PORTKEY_END.get());
+
+        tag(WarpedRelicsTags.Items.RELIC_SCRAP_HIGH)
+                .add(ModItems.CELESTIAL_MIRROR.get())
+                .add(ModItems.ABYSSAL_MIRROR.get());
     }
 }
