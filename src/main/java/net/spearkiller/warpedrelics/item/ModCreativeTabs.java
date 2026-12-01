@@ -46,6 +46,13 @@ public class ModCreativeTabs {
                         pOutput.accept(ModItems.PORTKEY_END.get());
 
                         pOutput.accept(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get());
+                        pOutput.accept(ModItems.DUST_ARCANE.get());
+                        pOutput.accept(ModItems.DUST_ARCANE_SMALL.get());
+                        pOutput.accept(ModItems.DUST_ARCANE_TINY.get());
+
+                        pOutput.accept(ModItems.LOOT_BAG_COMMON.get());
+                        pOutput.accept(ModItems.LOOT_BAG_RARE.get());
+                        pOutput.accept(ModItems.LOOT_BAG_EPIC.get());
 
                         pOutput.accept(ModItems.POTION_RECALL_LESSER.get());
                         pOutput.accept(ModItems.POTION_RECALL_GREATER.get());

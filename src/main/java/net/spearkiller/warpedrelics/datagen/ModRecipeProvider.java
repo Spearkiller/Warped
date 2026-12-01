@@ -6,8 +6,13 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+import net.spearkiller.warpedrelics.WarpedRelicsTags;
+import net.spearkiller.warpedrelics.block.ModBlocks;
 import net.spearkiller.warpedrelics.item.ModItems;
 
 import java.util.concurrent.CompletableFuture;
@@ -19,6 +24,87 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
     @Override
     protected void buildRecipes(RecipeOutput recipeOutput) {
+
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.DUST_ARCANE)
+                .requires(ModItems.DUST_ARCANE_SMALL)
+                .requires(ModItems.DUST_ARCANE_SMALL)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput, "combine_arcane_dust_small");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.DUST_ARCANE_SMALL)
+                .requires(ModItems.DUST_ARCANE_TINY)
+                .requires(ModItems.DUST_ARCANE_TINY)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput, "combine_arcane_dust_tiny");
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModBlocks.PORTSTONE_UNATTUNED)
+                .pattern("#@#")
+                .pattern("OXO")
+                .pattern("OXO")
+                .define('#', Blocks.CHISELED_STONE_BRICKS)
+                .define('@', Blocks.LODESTONE)
+                .define('O', Blocks.SMOOTH_STONE)
+                .define('X', Blocks.CRYING_OBSIDIAN)
+                .unlockedBy("has_tarnished_key", has(ModItems.TARNISHED_KEY))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LOOT_BAG_COMMON)
+                .pattern("~O~")
+                .pattern("OXO")
+                .pattern("OOO")
+                .define('~', Items.STRING)
+                .define('O', Items.LEATHER)
+                .define('X', ModItems.DUST_ARCANE_TINY)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LOOT_BAG_RARE)
+                .pattern("~O~")
+                .pattern("OXO")
+                .pattern("OOO")
+                .define('~', Items.STRING)
+                .define('O', Items.LEATHER)
+                .define('X', ModItems.DUST_ARCANE_SMALL)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LOOT_BAG_EPIC)
+                .pattern("~O~")
+                .pattern("OXO")
+                .pattern("OOO")
+                .define('~', Items.STRING)
+                .define('O', Items.LEATHER)
+                .define('X', ModItems.DUST_ARCANE)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput);
+
+        SimpleCookingRecipeBuilder.smelting(
+                Ingredient.of(WarpedRelicsTags.Items.RELIC_SCRAP_LOW),
+                RecipeCategory.MISC,
+                ModItems.DUST_ARCANE_TINY,
+                0.1f,
+                200)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput, "relic_recycling_low");
+
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(WarpedRelicsTags.Items.RELIC_SCRAP_MED),
+                        RecipeCategory.MISC,
+                        ModItems.DUST_ARCANE_SMALL,
+                        0.1f,
+                        200)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput, "relic_recycling_med");
+
+        SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(WarpedRelicsTags.Items.RELIC_SCRAP_HIGH),
+                        RecipeCategory.MISC,
+                        ModItems.DUST_ARCANE,
+                        0.1f,
+                        200)
+                .unlockedBy("has_arcane_dust", has(WarpedRelicsTags.Items.DUST_ARCANE))
+                .save(recipeOutput, "relic_recycling_high");
 
         //Recipe for Magic Mirror
         SmithingTransformRecipeBuilder.smithing(

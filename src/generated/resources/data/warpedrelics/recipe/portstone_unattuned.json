@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "minecraft:chiseled_stone_bricks"
+    },
+    "@": {
+      "item": "minecraft:lodestone"
+    },
+    "O": {
+      "item": "minecraft:smooth_stone"
+    },
+    "X": {
+      "item": "minecraft:crying_obsidian"
+    }
+  },
+  "pattern": [
+    "#@#",
+    "OXO",
+    "OXO"
+  ],
+  "result": {
+    "count": 1,
+    "id": "warpedrelics:portstone_unattuned"
+  }
+}

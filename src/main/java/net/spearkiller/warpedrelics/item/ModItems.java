@@ -1,13 +1,13 @@
 package net.spearkiller.warpedrelics.item;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.spearkiller.warpedrelics.WarpedRelics;
+import net.spearkiller.warpedrelics.WarpedRelicsTags;
 import net.spearkiller.warpedrelics.block.ModBlocks;
 
 import java.util.List;
@@ -126,6 +126,26 @@ public class ModItems {
             () -> new ItemPortkey("warpedrelics_portkey_nether", ModBlocks.PORTSTONE_NETHER.get(), 0xD81C33));
     public static final DeferredItem<ItemPortkey> PORTKEY_END = ITEMS.register("portkey_end",
             () -> new ItemPortkey("warpedrelics_portkey_end", ModBlocks.PORTSTONE_END.get(), 0xD565F7));
+
+    public static final DeferredItem<ItemLootBag> LOOT_BAG_COMMON = ITEMS.register(
+            "loot_bag_common",
+            () -> new ItemLootBag(Rarity.UNCOMMON, WarpedRelicsTags.Items.LOOT_COMMON, Items.COPPER_INGOT));
+    public static final DeferredItem<ItemLootBag> LOOT_BAG_RARE = ITEMS.register(
+            "loot_bag_rare",
+            () -> new ItemLootBag(Rarity.RARE, WarpedRelicsTags.Items.LOOT_RARE, Items.IRON_INGOT));
+    public static final DeferredItem<ItemLootBag> LOOT_BAG_EPIC = ITEMS.register(
+            "loot_bag_epic",
+            () -> new ItemLootBag(Rarity.EPIC, WarpedRelicsTags.Items.LOOT_EPIC, Items.GOLD_INGOT));
+
+    public static final DeferredItem<Item> DUST_ARCANE = ITEMS.register(
+            "dust_arcane",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> DUST_ARCANE_SMALL = ITEMS.register(
+            "dust_arcane_small",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> DUST_ARCANE_TINY = ITEMS.register(
+            "dust_arcane_tiny",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<Item> ARCANE_UPGRADE_SMITHING_TEMPLATE = ITEMS.register(
             "arcane_upgrade_smithing_template",

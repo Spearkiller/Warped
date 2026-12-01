@@ -21,6 +21,14 @@
   "item.warpedrelics.portkey_nether": "Portkey (Nether)",
   "item.warpedrelics.portkey_end": "Portkey (End)",
 
+  "item.warpedrelics.dust_arcane": "Arcane Dust",
+  "item.warpedrelics.dust_arcane_small": "Small Pile of Arcane Dust",
+  "item.warpedrelics.dust_arcane_tiny": "Tiny Pile of Arcane Dust",
+
+  "item.warpedrelics.loot_bag_common": "Common Loot Bag",
+  "item.warpedrelics.loot_bag_rare": "Rare Loot Bag",
+  "item.warpedrelics.loot_bag_epic": "Epic Loot Bag",
+
   "item.warpedrelics.arcane_upgrade_smithing_template": "Smithing Template",
 
   "block.warpedrelics.portstone_unattuned": "Unattuned Portstone",

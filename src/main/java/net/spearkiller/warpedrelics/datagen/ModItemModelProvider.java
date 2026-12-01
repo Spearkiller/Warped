@@ -30,6 +30,14 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.PORTKEY_NETHER.get());
         basicItem(ModItems.PORTKEY_END.get());
 
+        basicItem(ModItems.DUST_ARCANE.get());
+        basicItem(ModItems.DUST_ARCANE_SMALL.get());
+        basicItem(ModItems.DUST_ARCANE_TINY.get());
+
+        basicItem(ModItems.LOOT_BAG_COMMON.get());
+        basicItem(ModItems.LOOT_BAG_RARE.get());
+        basicItem(ModItems.LOOT_BAG_EPIC.get());
+
         basicItem(ModItems.POTION_RECALL_GREATER.get());
         basicItem(ModItems.POTION_RECALL_LESSER.get());
         basicItem(ModItems.POTION_REUNION_GREATER.get());
