@@ -171,7 +171,11 @@ public class ItemPortkey extends Item {
     public @NotNull ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!(entity instanceof ServerPlayer player)) return stack;
 
-        if (!player.getPersistentData().getAllKeys().contains(this.KEY)) return stack;
+        if (!player.getPersistentData().getAllKeys().contains(this.KEY)) {
+            player.displayClientMessage(Component.translatable("info.warpedrelics.portkeys.missing_portstone")
+                    .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
+            return stack;
+        }
         CompoundTag data = player.getPersistentData().getCompound(this.KEY);
 
         ServerLevel sLevel = (ServerLevel) player.level();
@@ -278,40 +282,33 @@ public class ItemPortkey extends Item {
      */
     protected Vec3 tryUse(ServerLevel sLevel, ServerPlayer player){
 
-        BlockPos spawnPos = player.getRespawnPosition();
-        float spawnAngle = player.getRespawnAngle();
-        ResourceKey<Level> spawnDimension = player.getRespawnDimension();
+        CompoundTag data = player.getPersistentData().getCompound(this.KEY);
 
-        //Check that the player has set their spawnpoint at least once.
-        if (spawnPos == null) {
-            // Never set a spawn
-            player.displayClientMessage(Component.translatable("info.warped.portkeys.missing_or_invalid_portstone")
+        ResourceKey<Level> spawnDimension = ResourceKey.create(
+                Registries.DIMENSION,
+                ResourceLocation.parse(data.getString("dimension"))
+        );
+
+        if (!player.getPersistentData().getAllKeys().contains(this.KEY)) {
+            player.displayClientMessage(Component.translatable("info.warpedrelics.portkeys.missing_portstone")
                     .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
-
             player.getCooldowns().addCooldown(this, 20);
             return null;
         }
 
         // If spawn is in a different dimension
         if (!spawnDimension.equals(sLevel.dimension()) && !sLevel.getGameRules().getBoolean(WarpedRelics.PORTKEY_ALLOW_CROSS_DIMENSION)){
-            player.displayClientMessage(Component.translatable( "info.warped.mirrors.wrong_dimension").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
+            player.displayClientMessage(Component.translatable( "info.warpedrelics.portkeys.wrong_dimension").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
 
             player.getCooldowns().addCooldown(this, 20);
             return null;
         }
 
-        ServerLevel targetDimension = player.getServer().getLevel(spawnDimension);
-
-        // Check the home bed is valid and unobstructed (basically, do we have somewhere we can teleport to?) - Part II
-        DimensionTransition ds = player.findRespawnPositionAndUseSpawnBlock(false, DimensionTransition.DO_NOTHING);
-
-        if (ds.missingRespawnBlock()) {
-            player.displayClientMessage(Component.translatable("info.warped.mirrors.missing_or_invalid_spawn_point").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
-
-            player.getCooldowns().addCooldown(this, 20);
-            return null;
-        }
-        Vec3 trueSpawnPosition = ds.pos();
+        Vec3 spawnPos = new BlockPos(
+                data.getInt("x"),
+                data.getInt("y"),
+                data.getInt("z")
+        ).getCenter();
 
         //This feels dirty but I cannot think of a better way. I also kinda can't be bothered (It's very late rn!)
         //The clown that is me doing all this and it doesn't actually work :clown:
@@ -330,7 +327,7 @@ public class ItemPortkey extends Item {
             }
 
             else if (blocksPerLevel > 0 && maxCost > 0) {
-                double distanceFromSpawn = player.position().distanceToSqr(trueSpawnPosition);
+                double distanceFromSpawn = player.position().distanceToSqr(spawnPos);
                 levelCost = (int) Math.min(Math.floor(distanceFromSpawn / Math.pow(blocksPerLevel, 2)), maxCost);
                 if (player.experienceLevel < levelCost) {
                     player.displayClientMessage(Component.translatable("info.warpedrelics.portkeys.insufficient_levels").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
@@ -343,7 +340,7 @@ public class ItemPortkey extends Item {
             player.giveExperienceLevels(-levelCost);
         }
 
-        return trueSpawnPosition;
+        return spawnPos;
     }
 
     public static void trySpawnParticles(Level level, LivingEntity entity, ParticleOptions particles, int particleCount, boolean force){
