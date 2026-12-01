@@ -78,6 +78,7 @@ public class ItemPortkey extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getLevel() instanceof ServerLevel level)) return super.useOn(context);
+        if (!(context.getItemInHand().getItem() instanceof ItemPortkey)) return super.useOn(context);
 
         //Set it to be the correct portstone, if possible
         if (context.getLevel().getBlockState(context.getClickedPos()).is(ModBlocks.PORTSTONE_UNATTUNED)) {
@@ -90,25 +91,63 @@ public class ItemPortkey extends Item {
             Vec3 pos = context.getClickedPos().getCenter();
             //TODO: Check if the player isn't already attuned to this portstone
 
+            //This means the player has attuned to any portstone of this type
             if (context.getPlayer().getPersistentData().getAllKeys().contains(this.KEY)){
                 CompoundTag data = context.getPlayer().getPersistentData().getCompound(this.KEY);
 
-                //TODO: check stored and next block pos
+                //Player is already attuned to this
+                if (
+                    data.getInt("x") == context.getClickedPos().getX() &&
+                    data.getInt("y") == context.getClickedPos().getY() &&
+                    data.getInt("z") == context.getClickedPos().getZ()
+                ){
+
+                    context.getPlayer().displayClientMessage(Component.translatable("info.warpedrelics.portkeys.duplicate_attunement")
+                            .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
+                    context.getPlayer().getCooldowns().addCooldown(context.getItemInHand().getItem(), 20);
+                    return InteractionResult.SUCCESS;
+                }
+                else {
+
+                    level.sendParticles(this.DUST_TYPE, pos.x(), pos.y(), pos.z(), 50, 0.5, 0.5, 0.5, 0.1);
+                    level.playSound(null, context.getClickedPos(), SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.PLAYERS, 0.2f, 1.5f);
+
+                    //context.getPlayer().getPersistentData().put
+                    CompoundTag body = new CompoundTag();
+                    body.putString("dimension", context.getLevel().dimension().location().toString());
+                    body.putInt("x", context.getClickedPos().getX());
+                    body.putInt("y", context.getClickedPos().getY());
+                    body.putInt("z", context.getClickedPos().getZ());
+                    context.getPlayer().getPersistentData().put(this.KEY, body);
+
+                    WarpedRelics.LOGGER.debug(body.toString());
+                }
 
             }
+            else { //The player has not attuned to any portstone
+                level.sendParticles(this.DUST_TYPE, pos.x(), pos.y(), pos.z() , 50, 0.5, 0.5, 0.5,0.1 );
+                level.playSound(null, context.getClickedPos(), SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.PLAYERS, 0.2f, 1.5f);
 
-            level.sendParticles(this.DUST_TYPE, pos.x(), pos.y(), pos.z() , 50, 0.5, 0.5, 0.5,0.1 );
-            level.playSound(null, context.getClickedPos(), SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.PLAYERS, 0.2f, 1.5f);
+                //context.getPlayer().getPersistentData().put
+                CompoundTag body = new CompoundTag();
+                body.putString("dimension", context.getLevel().dimension().location().toString());
+                body.putInt("x", context.getClickedPos().getX());
+                body.putInt("y", context.getClickedPos().getY());
+                body.putInt("z", context.getClickedPos().getZ());
+                context.getPlayer().getPersistentData().put(this.KEY, body);
 
-            //context.getPlayer().getPersistentData().put
-            CompoundTag body = new CompoundTag();
-            body.putString("dimension", context.getLevel().dimension().location().toString());
-            body.putInt("x", context.getClickedPos().getX());
-            body.putInt("y", context.getClickedPos().getY());
-            body.putInt("z", context.getClickedPos().getZ());
-            context.getPlayer().getPersistentData().put(this.KEY, body);
+                WarpedRelics.LOGGER.debug(body.toString());
+            }
 
+            context.getPlayer().getCooldowns().addCooldown(context.getItemInHand().getItem(), 20);
             return InteractionResult.SUCCESS;
+        }
+        //It is a portstone, but isn't the right type.
+        else if (context.getLevel().getBlockState(context.getClickedPos()).getBlock() instanceof BlockPortstone){
+            context.getPlayer().displayClientMessage(Component.translatable("info.warpedrelics.portkeys.wrong_attunement")
+                    .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
+            context.getPlayer().getCooldowns().addCooldown(context.getItemInHand().getItem(), 20);
+            return super.useOn(context);
         }
 
         return super.useOn(context);
@@ -118,7 +157,7 @@ public class ItemPortkey extends Item {
     public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 
         if (player.hasEffect(ModEffects.WARP_SICKESS)){
-            player.displayClientMessage(Component.translatable("info.warped.portkeys.use_cancelled_by_warp_sickness")
+            player.displayClientMessage(Component.translatable("info.warpedrelics.portkeys.use_cancelled_by_warp_sickness")
                     .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC), true);
             player.getCooldowns().addCooldown(this, 20);
             return InteractionResultHolder.consume(player.getItemInHand(hand));
@@ -137,7 +176,6 @@ public class ItemPortkey extends Item {
 
         ServerLevel sLevel = (ServerLevel) player.level();
 
-        float spawnAngle = player.getRespawnAngle();
         ResourceKey<Level> spawnDimension = ResourceKey.create(
                 Registries.DIMENSION,
                 ResourceLocation.parse(data.getString("dimension"))
@@ -152,7 +190,7 @@ public class ItemPortkey extends Item {
         BlockPos pos = new BlockPos(
             data.getInt("x"),
             data.getInt("y"),
-            data.getInt("y")
+            data.getInt("z")
         );
 
         //Successful Teleport Time :>
@@ -160,7 +198,18 @@ public class ItemPortkey extends Item {
         // Get the player's spawn dimension.
         ServerLevel targetDimension = player.getServer().getLevel(spawnDimension);
 
+        WarpedRelics.LOGGER.debug(targetDimension.getBlockState(pos).toString());
+        WarpedRelics.LOGGER.debug(pos.toString());
+
         if (!targetDimension.getBlockState(pos).is(this.PORTSTONE_TYPE)){
+            player.displayClientMessage(Component.translatable("info.warpedrelics.portkeys.missing_portstone")
+                    .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
+            return stack;
+        }
+
+        if(!(targetDimension.getBlockState(pos.above()).isAir() && targetDimension.getBlockState(pos.above().above()).isAir())){
+            player.displayClientMessage(Component.translatable("info.warpedrelics.portkeys.obstructed_portstone")
+                    .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
             return stack;
         }
 
@@ -169,11 +218,13 @@ public class ItemPortkey extends Item {
         trySpawnParticles(level, entity, DUST_TYPE, 60, true);
         trySpawnParticles(level, entity, ParticleTypes.END_ROD, 30, true);
 
+        pos = pos.offset(0,1,0);
+
         //Play sounds and emit vibrations at new and old positions.
         level.playSound(null, player.blockPosition(), SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 0.2f, 1.5f);
         sLevel.gameEvent(GameEvent.RESONATE_15, player.blockPosition(), GameEvent.Context.of(player));
 
-        player.teleportTo(targetDimension, pos.getX(), pos.getY() + 0.1, pos.getZ(), spawnAngle, 0f);
+        player.teleportTo(targetDimension, pos.getX() + 0.5f, pos.getY(), pos.getZ() + 0.5f, player.getYRot(), player.getXRot());
 
         level.playSound(null, pos, SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 0.2f, 1.5f);
         sLevel.gameEvent(GameEvent.RESONATE_15, pos, GameEvent.Context.of(player));
@@ -282,7 +333,7 @@ public class ItemPortkey extends Item {
                 double distanceFromSpawn = player.position().distanceToSqr(trueSpawnPosition);
                 levelCost = (int) Math.min(Math.floor(distanceFromSpawn / Math.pow(blocksPerLevel, 2)), maxCost);
                 if (player.experienceLevel < levelCost) {
-                    player.displayClientMessage(Component.translatable("info.warped.mirrors.insufficient_levels").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
+                    player.displayClientMessage(Component.translatable("info.warpedrelics.portkeys.insufficient_levels").withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC), true);
 
                     player.getCooldowns().addCooldown(this, 20);
                     return null;

@@ -89,6 +89,11 @@
 
   "info.warpedrelics.portkeys.use_cancelled_by_warp_sickness": "You tried using the Portkey, but you couldn't hold your hands steady...",
   "info.warpedrelics.portkeys.missing_or_invalid_portstone": "You tried using the Portkey, but the gateway was blocked or missing...",
+  "info.warpedrelics.portkeys.duplicate_attunement": "Your Portkey is already attuned to this Portstone.",
+  "info.warpedrelics.portkeys.wrong_attunement": "The Portkey resonates at a different frequency to the Portstone and has no effect.",
+  "info.warpedrelics.portkeys.missing_portstone": "You tried using the Portkey, but there was nothing on the other side...",
+  "info.warpedrelics.portkeys.obstructed_portstone": "You tried using the Portkey, but the other side was blocked...",
+  "info.warpedrelics.portkeys.insufficient_levels": "You tried using the Portkey, but the other side seemed too far away.",
 
   "advancement.warpedrelics.tarnished_mirror": "Mirror, Mirror",
   "advancement.warpedrelics.tarnished_mirror.desc": "Find a Tarnished Mirror in a Trail or Cold Ocean Ruin",
