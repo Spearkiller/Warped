@@ -1,0 +1,39 @@
+{
+  "parent": "warpedrelics:get_magic_mirror",
+  "criteria": {
+    "warpedrelics:has_arcane_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "warpedrelics:dust_arcane"
+          },
+          {
+            "items": "warpedrelics:dust_arcane_small"
+          },
+          {
+            "items": "warpedrelics:dust_arcane_tiny"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.warpedrelics.arcane_dust.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "warpedrelics:dust_arcane"
+    },
+    "title": {
+      "translate": "advancement.warpedrelics.arcane_dust"
+    }
+  },
+  "requirements": [
+    [
+      "warpedrelics:has_arcane_dust"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

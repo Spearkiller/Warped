@@ -1,0 +1,33 @@
+{
+  "parent": "warpedrelics:get_tarnished_mirror",
+  "criteria": {
+    "warpedrelics:has_tarnished_key": {
+      "conditions": {
+        "items": [
+          {
+            "items": "warpedrelics:tarnished_key"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.warpedrelics.tarnished_key.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "warpedrelics:tarnished_key"
+    },
+    "title": {
+      "translate": "advancement.warpedrelics.tarnished_key"
+    }
+  },
+  "requirements": [
+    [
+      "warpedrelics:has_tarnished_key"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

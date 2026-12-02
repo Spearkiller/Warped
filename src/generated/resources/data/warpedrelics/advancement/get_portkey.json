@@ -1,0 +1,43 @@
+{
+  "parent": "warpedrelics:get_tarnished_key",
+  "criteria": {
+    "warpedrelics:has_portkey": {
+      "conditions": {
+        "items": [
+          {
+            "items": "warpedrelics:portkey_overworld"
+          },
+          {
+            "items": "warpedrelics:portkey_deep_dark"
+          },
+          {
+            "items": "warpedrelics:portkey_nether"
+          },
+          {
+            "items": "warpedrelics:portkey_end"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.warpedrelics.portkey.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "warpedrelics:portkey_overworld"
+    },
+    "title": {
+      "translate": "advancement.warpedrelics.portkey"
+    }
+  },
+  "requirements": [
+    [
+      "warpedrelics:has_portkey"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

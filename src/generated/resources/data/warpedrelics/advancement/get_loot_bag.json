@@ -1,0 +1,39 @@
+{
+  "parent": "warpedrelics:get_arcane_dust",
+  "criteria": {
+    "warpedrelics:has_loot_bag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "warpedrelics:loot_bag_common"
+          },
+          {
+            "items": "warpedrelics:loot_bag_rare"
+          },
+          {
+            "items": "warpedrelics:loot_bag_epic"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.warpedrelics.loot_bag.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "warpedrelics:loot_bag_common"
+    },
+    "title": {
+      "translate": "advancement.warpedrelics.loot_bag"
+    }
+  },
+  "requirements": [
+    [
+      "warpedrelics:has_loot_bag"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

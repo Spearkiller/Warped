@@ -77,7 +77,7 @@
 
   "tooltip.warpedrelics.arcane_upgrade_applies_to": "Artifacts",
   "tooltip.warpedrelics.arcane_upgrade_ingredients": "Ingots & Crystals",
-  "tooltip.warpedrelics.arcane_upgrade_description": "Arcane Crystal",
+  "tooltip.warpedrelics.arcane_upgrade_description": "Arcane Upgrade",
   "tooltip.warpedrelics.arcane_upgrade_base_slot_description": "Add artifact",
   "tooltip.warpedrelics.arcane_upgrade_additions_slot_description": "Add ingot or crystal",
 
@@ -127,7 +127,19 @@
   "advancement.warpedrelics.withered_totem": "Ethereal Effigy",
   "advancement.warpedrelics.withered_totem.desc": "Acquire a Withered Totem from a Nether Fortress",
   "advancement.warpedrelics.totem_of_ascension": "Fly Me To The Moon",
-  "advancement.warpedrelics.totem_of_ascension.desc": "Restore a Withered Totem into an artifact of great power...",
+  "advancement.warpedrelics.totem_of_ascension.desc": "Restore a Withered Totem into an artifact of great power",
+  "advancement.warpedrelics.arcane_dust": "One Man's Trash",
+  "advancement.warpedrelics.arcane_dust.desc": "Recycle a relic into a pile of Arcane Dust",
+  "advancement.warpedrelics.arcane_upgrade": "Level Up!",
+  "advancement.warpedrelics.arcane_upgrade.desc": "Obtain an Arcane Upgrade, to improve some of your relics",
+  "advancement.warpedrelics.loot_bag": "A Boat's a Boat...",
+  "advancement.warpedrelics.loot_bag.desc": "Obtain a Loot Bag and claim your mystery prize!",
+  "advancement.warpedrelics.spare_slot": "Try Not To Think About It",
+  "advancement.warpedrelics.spare_slot.desc": "Obtain a Spare Slot so that you can equip more relics!",
+  "advancement.warpedrelics.tarnished_key": "Key Concepts",
+  "advancement.warpedrelics.tarnished_key.desc": "Find a Tarnished Key in a Shipwreck or Trail Ruin",
+  "advancement.warpedrelics.portkey": "Any Portkey in a Storm",
+  "advancement.warpedrelics.portkey.desc": "Upgrade a Tarnished Key into a Portkey, and use it on an Unattuned Portstone",
 
   "item.minecraft.potion.effect.ascension": "Potion of Ascension",
   "item.minecraft.potion.effect.long_ascension": "Potion of Ascension"

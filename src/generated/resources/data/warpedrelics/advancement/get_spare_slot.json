@@ -1,0 +1,35 @@
+{
+  "parent": "warpedrelics:get_loot_bag",
+  "criteria": {
+    "warpedrelics:has_spare_Slot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "warpedrelics:spare_slot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.warpedrelics.spare_slot.desc"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "warpedrelics:spare_slot"
+    },
+    "title": {
+      "translate": "advancement.warpedrelics.spare_slot"
+    }
+  },
+  "requirements": [
+    [
+      "warpedrelics:has_spare_Slot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
