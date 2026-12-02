@@ -23,6 +23,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TOTEM_OF_ASCENSION.get());
         basicItem(ModItems.TARNISHED_HORSESHOE.get());
         basicItem(ModItems.GOLDEN_HORSESHOE.get());
+        basicItem(ModItems.GOLDEN_RING.get());
+        basicItem(ModItems.SPARE_SLOT.get());
 
         basicItem(ModItems.TARNISHED_KEY.get());
         basicItem(ModItems.PORTKEY_OVERWORLD.get());

@@ -38,6 +38,8 @@ public class ModCreativeTabs {
                         pOutput.accept(ModItems.TOTEM_OF_ASCENSION.get());
                         pOutput.accept(ModItems.TARNISHED_HORSESHOE.get());
                         pOutput.accept(ModItems.GOLDEN_HORSESHOE.get());
+                        pOutput.accept(ModItems.GOLDEN_RING.get());
+                        pOutput.accept(ModItems.SPARE_SLOT.get());
 
                         pOutput.accept(ModItems.TARNISHED_KEY.get());
                         pOutput.accept(ModItems.PORTKEY_OVERWORLD.get());

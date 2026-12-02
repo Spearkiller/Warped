@@ -30,7 +30,7 @@ public class ItemTotemOfAscension extends Item implements ICurioItem {
 
     @Override
     public boolean canEquip(SlotContext slotContext, ItemStack stack) {
-        return slotContext.identifier().equals("charm");
+        return true;
     }
 
     @Override

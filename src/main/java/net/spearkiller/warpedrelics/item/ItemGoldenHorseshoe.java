@@ -8,6 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
+import top.theillusivec4.curios.platform.Services;
 
 import java.util.List;
 
@@ -15,7 +16,7 @@ public class ItemGoldenHorseshoe extends Item implements ICurioItem {
 
     @Override
     public boolean canEquip(SlotContext slotContext, ItemStack stack) {
-        return slotContext.identifier().equals("charm");
+        return true;
     }
 
     public ItemGoldenHorseshoe(Properties properties) {
@@ -32,5 +33,9 @@ public class ItemGoldenHorseshoe extends Item implements ICurioItem {
             pTooltipComponents.add(Component.translatable("tooltip.warpedrelics.generic_toolip.hold_shift").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         }
         super.appendHoverText(pStack, context, pTooltipComponents, pIsAdvanced);
+    }
+
+    public boolean makesPiglinsNeutral(SlotContext slotContext, ItemStack stack) {
+        return true;
     }
 }

@@ -129,6 +129,9 @@ public class ModItems {
 
     public static final DeferredItem<ItemWarpShard> WARP_SHARD = ITEMS.register("warp_shard", () -> new ItemWarpShard());
 
+    public static final DeferredItem<ItemGoldRing> GOLDEN_RING = ITEMS.register("golden_ring", () -> new ItemGoldRing(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ItemSpareSlot> SPARE_SLOT = ITEMS.register("spare_slot", () -> new ItemSpareSlot(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static final DeferredItem<ItemLootBag> LOOT_BAG_COMMON = ITEMS.register(
             "loot_bag_common",
             () -> new ItemLootBag(Rarity.UNCOMMON, WarpedRelicsTags.Items.LOOT_COMMON, Items.COPPER_INGOT));

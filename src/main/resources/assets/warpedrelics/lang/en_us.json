@@ -14,6 +14,8 @@
   "item.warpedrelics.withered_totem": "Withered Totem",
   "item.warpedrelics.tarnished_horseshoe": "Tarnished Horseshoe",
   "item.warpedrelics.golden_horseshoe": "Golden Horseshoe",
+  "item.warpedrelics.golden_ring": "Golden Ring",
+  "item.warpedrelics.spare_slot": "Spare Slot",
 
   "item.warpedrelics.tarnished_key": "Tarnished Key",
   "item.warpedrelics.portkey_overworld": "Portkey (Overworld)",
@@ -70,6 +72,8 @@
   "tooltip.warpedrelics.item_tarnished_horseshoe.info": "Reduces incoming fall damage",
   "tooltip.warpedrelics.item_golden_horseshoe.info": "Makes the user immune to fall damage",
   "tooltip.warpedrelics.item_arcane_upgrade_smithing_template.info": "Arcane Upgrade",
+  "tooltip.warpedrelics.item_spare_slot.info": "Grants the user an extra curio slot",
+  "tooltip.warpedrelics.item_gold_ring.info": "Pacifies nearby piglins",
 
   "tooltip.warpedrelics.arcane_upgrade_applies_to": "Artifacts",
   "tooltip.warpedrelics.arcane_upgrade_ingredients": "Ingots & Crystals",
