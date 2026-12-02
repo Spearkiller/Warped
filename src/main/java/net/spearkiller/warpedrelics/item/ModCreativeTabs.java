@@ -45,6 +45,8 @@ public class ModCreativeTabs {
                         pOutput.accept(ModItems.PORTKEY_NETHER.get());
                         pOutput.accept(ModItems.PORTKEY_END.get());
 
+                        pOutput.accept(ModItems.WARP_SHARD.get());
+
                         pOutput.accept(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get());
                         pOutput.accept(ModItems.DUST_ARCANE.get());
                         pOutput.accept(ModItems.DUST_ARCANE_SMALL.get());

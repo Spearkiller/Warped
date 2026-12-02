@@ -50,6 +50,15 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlockedBy("has_tarnished_key", has(ModItems.TARNISHED_KEY))
                 .save(recipeOutput);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.WARP_SHARD)
+                .pattern("O")
+                .pattern("I")
+                .pattern("O")
+                .define('I', Items.ECHO_SHARD)
+                .define('O', Items.ENDER_PEARL)
+                .unlockedBy("has_echo_shard", has(Items.ECHO_SHARD))
+                .save(recipeOutput);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.LOOT_BAG_COMMON)
                 .pattern("~X~")
                 .pattern("OXO")

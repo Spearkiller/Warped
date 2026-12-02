@@ -21,6 +21,8 @@
   "item.warpedrelics.portkey_nether": "Portkey (Nether)",
   "item.warpedrelics.portkey_end": "Portkey (End)",
 
+  "item.warpedrelics.warp_shard": "Warp Shard",
+
   "item.warpedrelics.dust_arcane": "Arcane Dust",
   "item.warpedrelics.dust_arcane_small": "Small Pile of Arcane Dust",
   "item.warpedrelics.dust_arcane_tiny": "Tiny Pile of Arcane Dust",
@@ -75,6 +77,9 @@
   "tooltip.warpedrelics.arcane_upgrade_base_slot_description": "Add artifact",
   "tooltip.warpedrelics.arcane_upgrade_additions_slot_description": "Add ingot or crystal",
 
+  "tooltip.warpedrelics.warp_shard.tooltip_info": "Teleports the user to a stored location.",
+  "tooltip.warpedrelics.warp_shard.how_to_cancel": "Crouch + Right-Click to remove saved location.",
+
   "tooltip.warpedrelics.generic_toolip.hold_shift": "Hold SHIFT for more information",
   "tooltip.warpedrelics.generic_toolip.inflicts_warp_sickness": "Inflicts Warp Sickness when used.",
   "tooltip.warpedrelics.generic_toolip.no_interdimensional_travel": "Cannot be used across dimensions.",
@@ -88,6 +93,10 @@
   "info.warpedrelics.potion_discord.failed_tp": "You braced yourself, but nothing happened...?",
 
   "info.warpedrelics.potions.use_cancelled_by_warp_sickness": "You tried drinking the potion, but the smell made your stomach churn...",
+
+  "info.warpedrelics.warp_shard.wrong_dimension": "The shard glowed with a faint, dull light, but nothing more happened...",
+  "info.warpedrelics.warp_shard.use_cancelled_by_warp_sickness": "You tried using the Warp Shard, but your grip on it felt weak...",
+  "info.warpedrelics.warp_shard.malformed_data": "You tried using the Warp Shard, but it pulsed, angrily...",
 
   "info.warpedrelics.mirrors.missing_or_invalid_spawn_point" : "You gazed into the mirror, but there was nothing on the other side...",
   "info.warpedrelics.mirrors.wrong_dimension" : "You gazed into the mirror, but you couldn't see home...",

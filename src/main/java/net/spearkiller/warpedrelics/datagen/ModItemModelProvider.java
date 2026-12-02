@@ -30,6 +30,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.PORTKEY_NETHER.get());
         basicItem(ModItems.PORTKEY_END.get());
 
+        basicItem(ModItems.WARP_SHARD.get());
+
         basicItem(ModItems.DUST_ARCANE.get());
         basicItem(ModItems.DUST_ARCANE_SMALL.get());
         basicItem(ModItems.DUST_ARCANE_TINY.get());

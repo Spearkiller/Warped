@@ -236,7 +236,7 @@ public class ItemPortkey extends Item {
         if (!player.gameMode.getGameModeForPlayer().equals(GameType.CREATIVE)) {
             player.addEffect(new MobEffectInstance(
                     ModEffects.WARP_SICKESS,
-                    player.level().getGameRules().getRule(WarpedRelics.RECALL_POTION_WARP_SICKNESS_DURATION).get() * 20,
+                    player.level().getGameRules().getRule(WarpedRelics.PORTKEY_WARP_SICKNESS_DURATION).get() * 20,
                     0,
                     false,
                     false)

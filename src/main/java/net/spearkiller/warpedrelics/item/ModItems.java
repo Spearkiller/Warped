@@ -127,6 +127,8 @@ public class ModItems {
     public static final DeferredItem<ItemPortkey> PORTKEY_END = ITEMS.register("portkey_end",
             () -> new ItemPortkey("warpedrelics_portkey_end", ModBlocks.PORTSTONE_END.get(), 0xD565F7));
 
+    public static final DeferredItem<ItemWarpShard> WARP_SHARD = ITEMS.register("warp_shard", () -> new ItemWarpShard());
+
     public static final DeferredItem<ItemLootBag> LOOT_BAG_COMMON = ITEMS.register(
             "loot_bag_common",
             () -> new ItemLootBag(Rarity.UNCOMMON, WarpedRelicsTags.Items.LOOT_COMMON, Items.COPPER_INGOT));

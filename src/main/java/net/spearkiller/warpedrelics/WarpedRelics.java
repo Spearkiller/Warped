@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.spearkiller.warpedrelics.block.ModBlocks;
+import net.spearkiller.warpedrelics.component.ModDataComponents;
 import net.spearkiller.warpedrelics.effects.ModEffects;
 import net.spearkiller.warpedrelics.events.ModBrewingRecipes;
 import net.spearkiller.warpedrelics.item.ItemTotemOfAscension;
@@ -79,6 +80,10 @@ public class WarpedRelics {
             GameRules.register("warpedPortkeyAllowCrossDimension", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
     public static final  GameRules.Key<GameRules.BooleanValue> PORTKEY_ALLOW_OUTSIDE_HOME_DIMENSION =
             GameRules.register("warpedPortkeyAllowOutsideHomeDimension", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+    public static final  GameRules.Key<GameRules.BooleanValue> WARP_SHARD_ALLOW_CROSS_DIMENSION =
+            GameRules.register("warpedWarpShardAllowCrossDimension", GameRules.Category.PLAYER, GameRules.BooleanValue.create(false));
+    public static final  GameRules.Key<GameRules.IntegerValue> WARP_SHARD_WARP_SICKNESS_DURATION =
+            GameRules.register("warpedWarpShardWarpSicknessDuration", GameRules.Category.PLAYER, GameRules.IntegerValue.create(900));
 
 
     public WarpedRelics(IEventBus modEventBus, ModContainer modContainer) {
@@ -102,6 +107,8 @@ public class WarpedRelics {
         modEventBus.addListener(this::addCreative);
 
         //context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        ModDataComponents.register(modEventBus);
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event)
