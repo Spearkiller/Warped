@@ -3,7 +3,9 @@
   "package": "net.spearkiller.warpedrelics.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BeaconBlockEntityMixin"
+    "BeaconBlockEntityMixin",
+    "LivingEntityMixin",
+    "MobEffectInstanceAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

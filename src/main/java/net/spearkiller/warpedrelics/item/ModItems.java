@@ -115,6 +115,14 @@ public class ModItems {
             "golden_horseshoe",
             () -> new ItemGoldenHorseshoe(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
+    public static final DeferredItem<ItemWitchesHat> WITCHES_HAT = ITEMS.register(
+            "witches_hat",
+            () -> new ItemWitchesHat(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
+    public static final DeferredItem<ItemWitchesPurse> WITCHES_PURSE = ITEMS.register(
+            "witches_purse",
+            () -> new ItemWitchesPurse(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static final DeferredItem<Item> TARNISHED_KEY = ITEMS.register("tarnished_key",
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 

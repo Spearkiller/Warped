@@ -39,6 +39,8 @@ public class ModCreativeTabs {
                         pOutput.accept(ModItems.TARNISHED_HORSESHOE.get());
                         pOutput.accept(ModItems.GOLDEN_HORSESHOE.get());
                         pOutput.accept(ModItems.GOLDEN_RING.get());
+                        pOutput.accept(ModItems.WITCHES_PURSE.get());
+                        pOutput.accept(ModItems.WITCHES_HAT.get());
                         pOutput.accept(ModItems.SPARE_SLOT.get());
 
                         pOutput.accept(ModItems.TARNISHED_KEY.get());

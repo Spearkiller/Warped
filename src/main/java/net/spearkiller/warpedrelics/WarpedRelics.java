@@ -185,7 +185,7 @@ public class WarpedRelics {
         }
     }
 
-    protected static boolean hasCurio(LivingEntity entity, Item curio){
+    public static boolean hasCurio(LivingEntity entity, Item curio){
         if (!(entity instanceof ServerPlayer player)) return false; //as far as I know, only players can wear curios
         Optional<ICuriosItemHandler> curios = CuriosApi.getCuriosInventory(player);
 

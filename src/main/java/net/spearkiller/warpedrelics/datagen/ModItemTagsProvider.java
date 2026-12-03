@@ -28,25 +28,18 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.DUST_ARCANE_TINY.get());
 
         tag(WarpedRelicsTags.Items.LOOT_COMMON)
-                .add(Items.OMINOUS_BOTTLE)
-                .add(Items.WITHER_SKELETON_SKULL)
-                .add(Items.NAUTILUS_SHELL)
                 .add(ModItems.GOLDEN_RING.get())
                 .add(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get())
                 .add(ModItems.POTION_RECALL_LESSER.get());
 
         tag(WarpedRelicsTags.Items.LOOT_RARE)
-                .add(Items.DIAMOND)
-                .add(Items.EMERALD)
-                .add(Items.ECHO_SHARD)
-                .add(Items.SHULKER_SHELL)
                 .add(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get());
 
         tag(WarpedRelicsTags.Items.LOOT_EPIC)
                 .add(Items.TOTEM_OF_UNDYING)
-                .add(Items.HEART_OF_THE_SEA)
                 .add(ModItems.SPARE_SLOT.get())
-                .add(Items.NETHER_STAR);
+                .add(ModItems.WITCHES_HAT.get())
+                .add(ModItems.WITCHES_PURSE.get());
 
         tag(WarpedRelicsTags.Items.RELIC_SCRAP_LOW)
                 .add(Items.TOTEM_OF_UNDYING)
@@ -68,6 +61,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(WarpedRelicsTags.Items.RELIC_SCRAP_HIGH)
                 .add(ModItems.SPARE_SLOT.get())
+                .add(ModItems.WITCHES_PURSE.get())
+                .add(ModItems.WITCHES_HAT.get())
                 .add(ModItems.CELESTIAL_MIRROR.get())
                 .add(ModItems.ABYSSAL_MIRROR.get());
     }

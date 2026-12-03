@@ -16,6 +16,8 @@
   "item.warpedrelics.golden_horseshoe": "Golden Horseshoe",
   "item.warpedrelics.golden_ring": "Golden Ring",
   "item.warpedrelics.spare_slot": "Spare Slot",
+  "item.warpedrelics.witches_hat": "Witches Hat",
+  "item.warpedrelics.witches_purse": "Witches Purse",
 
   "item.warpedrelics.tarnished_key": "Tarnished Key",
   "item.warpedrelics.portkey_overworld": "Portkey (Overworld)",
@@ -74,6 +76,8 @@
   "tooltip.warpedrelics.item_arcane_upgrade_smithing_template.info": "Arcane Upgrade",
   "tooltip.warpedrelics.item_spare_slot.info": "Grants the user an extra curio slot",
   "tooltip.warpedrelics.item_gold_ring.info": "Pacifies nearby piglins",
+  "tooltip.warpedrelics.item_witches_hat.info": "Increases the amplifier of applied positive status effects by 1",
+  "tooltip.warpedrelics.item_witches_purse.info": "Increases the duration of applied positive status effects by 50%",
 
   "tooltip.warpedrelics.arcane_upgrade_applies_to": "Artifacts",
   "tooltip.warpedrelics.arcane_upgrade_ingredients": "Ingots & Crystals",
