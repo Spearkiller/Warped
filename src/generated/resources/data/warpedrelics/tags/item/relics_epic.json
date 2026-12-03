@@ -1,8 +1,8 @@
 {
   "values": [
     "minecraft:totem_of_undying",
-    "minecraft:heart_of_the_sea",
     "warpedrelics:spare_slot",
-    "minecraft:nether_star"
+    "warpedrelics:witches_hat",
+    "warpedrelics:witches_purse"
   ]
 }

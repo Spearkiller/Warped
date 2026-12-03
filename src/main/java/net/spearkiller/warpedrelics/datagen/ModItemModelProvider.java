@@ -27,6 +27,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.SPARE_SLOT.get());
         basicItem(ModItems.WITCHES_HAT.get());
         basicItem(ModItems.WITCHES_PURSE.get());
+        basicItem(ModItems.BREEZE_BOOTS.get());
 
         basicItem(ModItems.TARNISHED_KEY.get());
         basicItem(ModItems.PORTKEY_OVERWORLD.get());

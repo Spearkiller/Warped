@@ -29,6 +29,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(WarpedRelicsTags.Items.LOOT_COMMON)
                 .add(ModItems.GOLDEN_RING.get())
+                .add(ModItems.BREEZE_BOOTS.get())
                 .add(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get())
                 .add(ModItems.POTION_RECALL_LESSER.get());
 
@@ -47,7 +48,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.TARNISHED_HORSESHOE.get())
                 .add(ModItems.TARNISHED_KEY.get())
                 .add(ModItems.GOLDEN_RING.get())
-                .add(ModItems.TARNISHED_MIRROR.get());
+                .add(ModItems.TARNISHED_MIRROR.get())
+                .add(ModItems.BREEZE_BOOTS.get());
 
         tag(WarpedRelicsTags.Items.RELIC_SCRAP_MED)
                 .add(Items.ELYTRA)

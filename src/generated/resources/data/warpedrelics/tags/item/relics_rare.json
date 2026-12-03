@@ -1,9 +1,5 @@
 {
   "values": [
-    "minecraft:diamond",
-    "minecraft:emerald",
-    "minecraft:echo_shard",
-    "minecraft:shulker_shell",
     "warpedrelics:arcane_upgrade_smithing_template"
   ]
 }

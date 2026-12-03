@@ -4,20 +4,28 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.windcharge.AbstractWindCharge;
+import net.minecraft.world.entity.projectile.windcharge.WindCharge;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.spearkiller.warpedrelics.block.ModBlocks;
 import net.spearkiller.warpedrelics.component.ModDataComponents;
 import net.spearkiller.warpedrelics.effects.ModEffects;
+import net.spearkiller.warpedrelics.entity.InstantWindCharge;
 import net.spearkiller.warpedrelics.events.ModBrewingRecipes;
 import net.spearkiller.warpedrelics.item.ItemTotemOfAscension;
 import net.spearkiller.warpedrelics.item.ModCreativeTabs;
@@ -139,6 +147,18 @@ public class WarpedRelics {
     public static class ServerModEvents{
 
         @SubscribeEvent
+        public static void onLivingHurtEvent(LivingFallEvent event){
+            LivingEntity entity = event.getEntity();
+            if (!(entity instanceof Player player)) return;
+            if (event.getEntity().level().isClientSide()) return;
+            if (!hasCurio(entity, ModItems.BREEZE_BOOTS.get())) return;
+
+            InstantWindCharge wind = new InstantWindCharge(player, entity.level());
+            wind.burst();
+
+        }
+
+        @SubscribeEvent
         public static void onIncomingDamage(LivingIncomingDamageEvent event){
 
             LivingEntity entity = event.getEntity();
@@ -218,4 +238,6 @@ public class WarpedRelics {
             return lastSeen != null && player.tickCount - lastSeen < GRACE_PERIOD_TICKS;
         }
     }
+
+
 }
