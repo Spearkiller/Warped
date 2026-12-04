@@ -147,18 +147,6 @@ public class WarpedRelics {
     public static class ServerModEvents{
 
         @SubscribeEvent
-        public static void onLivingHurtEvent(LivingFallEvent event){
-            LivingEntity entity = event.getEntity();
-            if (!(entity instanceof Player player)) return;
-            if (event.getEntity().level().isClientSide()) return;
-            if (!hasCurio(entity, ModItems.BREEZE_BOOTS.get())) return;
-
-            InstantWindCharge wind = new InstantWindCharge(player, entity.level());
-            wind.burst();
-
-        }
-
-        @SubscribeEvent
         public static void onIncomingDamage(LivingIncomingDamageEvent event){
 
             LivingEntity entity = event.getEntity();
