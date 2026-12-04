@@ -48,7 +48,7 @@ public class EntityMixin {
             float knockbackMult = player.fallDistance;//(float)Math.log(player.fallDistance);
 
             if (player.level().isClientSide()) return;
-            if (!WarpedRelics.hasCurio(player, ModItems.BREEZE_BOOTS.get())) return;
+            if (!WarpedRelics.hasCurio(player, ModItems.BREEZE_BOOTS.get()) && !WarpedRelics.hasCurio(player, ModItems.GOLDEN_BREEZE_BOOTS.get())) return;
 
             InstantWindCharge wind = new InstantWindCharge(player, player.level(), knockbackMult);
             wind.burst();

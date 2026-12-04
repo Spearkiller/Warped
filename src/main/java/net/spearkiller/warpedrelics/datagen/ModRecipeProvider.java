@@ -176,6 +176,16 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                 .unlocks("has_tarnished_horseshoe", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.TARNISHED_HORSESHOE.get()))
                 .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "golden_horseshoe_smithing"));
 
+        //Recipe for Golden Breeze Boots
+        SmithingTransformRecipeBuilder.smithing(
+                        Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),
+                        Ingredient.of(ModItems.BREEZE_BOOTS.get()),
+                        Ingredient.of(ModItems.GOLDEN_HORSESHOE.get()),
+                        RecipeCategory.TOOLS,
+                        ModItems.GOLDEN_BREEZE_BOOTS.get())
+                .unlocks("has_arcane_upgrade", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()))
+                .save(recipeOutput, ResourceLocation.fromNamespaceAndPath("warpedrelics", "golden_breeze_boots_smithing"));
+
         //Recipe for Portkeys
         SmithingTransformRecipeBuilder.smithing(
                         Ingredient.of(ModItems.ARCANE_UPGRADE_SMITHING_TEMPLATE.get()),

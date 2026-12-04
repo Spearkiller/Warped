@@ -62,6 +62,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(ModItems.PORTKEY_END.get());
 
         tag(WarpedRelicsTags.Items.RELIC_SCRAP_HIGH)
+                .add(ModItems.GOLDEN_BREEZE_BOOTS.get())
                 .add(ModItems.SPARE_SLOT.get())
                 .add(ModItems.WITCHES_PURSE.get())
                 .add(ModItems.WITCHES_HAT.get())

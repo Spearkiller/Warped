@@ -27,7 +27,8 @@ public class ItemBreezeBoots extends Item implements ICurioItem {
 
         if (Screen.hasShiftDown()){
             pTooltipComponents.add(Component.translatable("tooltip.warpedrelics.item_breeze_boots.info").withStyle(ChatFormatting.ITALIC));
-            pTooltipComponents.add(Component.translatable("tooltip.warpedrelics.item_breeze_boots.info2").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.RED));
+            if (pStack.is(ModItems.GOLDEN_BREEZE_BOOTS))
+                pTooltipComponents.add(Component.translatable("tooltip.warpedrelics.item_breeze_boots.info2").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GOLD));
         }
         else {
             pTooltipComponents.add(Component.translatable("tooltip.warpedrelics.generic_toolip.hold_shift").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));

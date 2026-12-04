@@ -123,10 +123,12 @@ public class ModItems {
             "witches_purse",
             () -> new ItemWitchesPurse(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
-    //These are unfinished right now because I cannot be bothered to try and override the default explosion method
-    //Gave it a good try but decided giving up was easier. I have a modpack to make rn anyway.
     public static final DeferredItem<ItemBreezeBoots> BREEZE_BOOTS = ITEMS.register(
             "breeze_boots",
+            () -> new ItemBreezeBoots(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final DeferredItem<ItemBreezeBoots> GOLDEN_BREEZE_BOOTS = ITEMS.register(
+            "golden_breeze_boots",
             () -> new ItemBreezeBoots(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> TARNISHED_KEY = ITEMS.register("tarnished_key",

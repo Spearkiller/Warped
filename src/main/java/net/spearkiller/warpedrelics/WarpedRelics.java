@@ -154,7 +154,7 @@ public class WarpedRelics {
             if (event.getEntity().level().isClientSide()) return;
             if (!event.getSource().is(DamageTypeTags.IS_FALL)) return;
 
-            if (entity.hasEffect(ModEffects.FALL_BREAK) || hasCurio(entity, ModItems.GOLDEN_HORSESHOE.get())){
+            if (entity.hasEffect(ModEffects.FALL_BREAK) || hasCurio(entity, ModItems.GOLDEN_HORSESHOE.get()) || hasCurio(entity, ModItems.GOLDEN_BREEZE_BOOTS.get())){
                 event.setAmount(0);
                 event.setCanceled(true);
 
