@@ -1,15 +1,29 @@
 {
   "entries": [
     "warpedrelics:withered_totem_from_wither_skeletons",
+    "warpedrelics:witches_hat_from_witch",
+    "warpedrelics:witches_purse_from_witch",
     "warpedrelics:withered_totem_from_nether_fortresses",
     "warpedrelics:recall_potion_from_abandoned_mineshaft",
     "warpedrelics:recall_potion_from_simple_dungeon",
     "warpedrelics:recall_potion_from_stronghold_corridor",
     "warpedrelics:recall_potion_from_stronghold_crossing",
+    "warpedrelics:golden_ring_from_bastion_treasure",
+    "warpedrelics:golden_ring_from_bastion_other",
+    "warpedrelics:breeze_boots_from_trial_chamber",
+    "warpedrelics:witches_hat_from_woodland_mansion",
+    "warpedrelics:witches_purse_from_woodland_mansion",
     "warpedrelics:greater_recall_potion_from_end_city",
     "warpedrelics:ascension_potion_from_end_city",
+    "warpedrelics:arcane_upgrade_from_end_city",
+    "warpedrelics:arcane_upgrade_from_stronghold",
+    "warpedrelics:arcane_upgrade_from_deep_dark",
     "warpedrelics:tarnished_mirror_from_trail_ruins",
-    "warpedrelics:tarnished_mirror_from_ocean_ruin"
+    "warpedrelics:tarnished_mirror_from_ocean_ruin",
+    "warpedrelics:tarnished_key_from_trail_ruins",
+    "warpedrelics:tarnished_horseshoe_from_trail_ruins",
+    "warpedrelics:tarnished_horseshoe_from_desert_pyramid",
+    "warpedrelics:tarnished_key_from_shipwreck"
   ],
   "replace": false
 }
