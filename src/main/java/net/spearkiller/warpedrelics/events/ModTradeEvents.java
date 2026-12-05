@@ -15,6 +15,7 @@ import net.spearkiller.warpedrelics.WarpedRelics;
 import net.spearkiller.warpedrelics.item.ModItems;
 
 import java.util.List;
+import java.util.Optional;
 
 @EventBusSubscriber(modid = WarpedRelics.MODID)
 public class ModTradeEvents {
@@ -37,6 +38,27 @@ public class ModTradeEvents {
     public static void addCustomWanderingTrades(WandererTradesEvent event){
         List<VillagerTrades.ItemListing> genericTrades = event.getGenericTrades();
         List<VillagerTrades.ItemListing> rareTrades = event.getRareTrades();
+
+        genericTrades.add(((pTrader, pRandom) -> new MerchantOffer(
+                new ItemCost(Items.EMERALD, 8),
+                Optional.of(new ItemCost(ModItems.DUST_ARCANE_TINY.get(), 1)),
+                new ItemStack(ModItems.LOOT_BAG_COMMON.get()),
+                1, 8, 0.12f
+        )));
+
+        genericTrades.add(((pTrader, pRandom) -> new MerchantOffer(
+                new ItemCost(Items.EMERALD, 14),
+                Optional.of(new ItemCost(ModItems.DUST_ARCANE_SMALL.get(), 1)),
+                new ItemStack(ModItems.LOOT_BAG_RARE.get()),
+                1, 8, 0.12f
+        )));
+
+        rareTrades.add(((pTrader, pRandom) -> new MerchantOffer(
+                new ItemCost(Items.EMERALD, 36),
+                Optional.of(new ItemCost(ModItems.DUST_ARCANE.get(), 1)),
+                new ItemStack(ModItems.LOOT_BAG_EPIC.get()),
+                1, 8, 0.12f
+        )));
 
         rareTrades.add(((pTrader, pRandom) -> new MerchantOffer(
                 new ItemCost(Items.EMERALD, 4),
